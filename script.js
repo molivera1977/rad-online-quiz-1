@@ -14,6 +14,10 @@
 /* ── CONFIG ─────────────────────────────────────────── */
 const QUIZ_OPEN     = true;    // false = students locked out; only Teacher Access works. Set true to open.
 const SHARE_MODE    = !!window.SHARE_MODE;   // set by share.js — a visitor's link, never a student's
+// A refresh opens at the top of the page (Marcos 12/10, a picture of a refreshed cover cut off at the top: "when i refresh,
+// why is it starting there … im referring to the spot on the page"; 12/11 "Yes, all 38"). Chrome otherwise puts a
+// refreshed page back near where it was scrolled.
+if ('scrollRestoration' in history) history.scrollRestoration = 'manual';
 /* The Teacher screen (see promptTeacherReview): the PIN holds in this tab; a Try-it link is ?share=…&teach=<part> */
 const TEACHER_KEY      = 'radq1_teacher';        // sessionStorage: '1' = the Teacher PIN was given in this tab
 const TEACHER_PICK_KEY = 'radq1_teacher_pick';   // sessionStorage: the last part picked
